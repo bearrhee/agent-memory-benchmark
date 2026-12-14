@@ -50,6 +50,12 @@ Published runs (one run each, not averaged over repeats):
   One run each: the reranker varies between runs (the same LegalBench-RAG bank and code: 90.6 and
   93.4 recall@5), so a difference of a point or two on one subset is within that.
   Video is not published for this version yet.
+
+``hindsight-kb`` (recall-eval)
+  Server: Hindsight Cloud dev (API 1.3.0), 2026-12-14, stock knowledge-bank settings. Each session
+  is one text document holding every message (tool output included), searched with the API's
+  default 4,096-token budget and the reranker on. Each split ingests into a fresh bank, then searches:
+    uv run amb run --dataset recall-eval --split <split> --memory hindsight-knowledge
 """
 
 from __future__ import annotations
