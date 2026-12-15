@@ -148,7 +148,7 @@ def test_recall_eval_finds_a_question_when_a_hit_shows_its_gold_message():
         spans={"q": (("s", *where[3]),)},
     )}
     q = ds.load_queries("funes-memory")[0]
-    assert q.meta["retrieval_filter"] == {"max_tokens": 4096}
+    assert q.meta["retrieval_filter"] == {"max_tokens": 5300}
     miss = Document(id="s", content="user: run the bench")
     found, _, score = ds.score_retrieval(q, [miss, Document(id="s", content="assistant: blas got 2x faster")])
     assert found and score == 1.0 and q.meta["rank"] == 2 and q.meta["metrics"]["mrr"] == 0.5

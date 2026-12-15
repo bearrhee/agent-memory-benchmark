@@ -2399,7 +2399,7 @@
         "score_type": "found@8",
         "source_url": "https://huggingface.co/datasets/dacorvo/funes-recall-eval",
         "source_label": "funes recall-eval runs",
-        "comment": "found@8 196/240, hit@1 117, hit@5 179, MRR 0.593, median reply 19.4k characters. Default settings: hybrid search (bge-small-en-v1.5 + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author."
+        "comment": "found@8 196/240, hit@1 117, hit@5 179, MRR 0.593, median reply 19.4k characters. Default settings: hybrid search (bge-small-en-v1.5 + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author, whose card notes that recall-eval's questions were written to test funes and that funes was tuned against them, so these are not a blind test."
       },
       {
         "memory": "BM25 + bge-reranker-v2-m3",
@@ -2425,7 +2425,7 @@
         "score_type": "found@8",
         "source_url": "https://huggingface.co/datasets/dacorvo/funes-recall-eval",
         "source_label": "funes recall-eval runs",
-        "comment": "found@8 87/100, hit@1 38, hit@5 79, MRR 0.543, median reply 15.7k characters. Default settings: hybrid search (bge-small-en-v1.5 + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author."
+        "comment": "found@8 87/100, hit@1 38, hit@5 79, MRR 0.543, median reply 15.7k characters. Default settings: hybrid search (bge-small-en-v1.5 + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author, whose card notes that recall-eval's questions were written to test funes and that funes was tuned against them, so these are not a blind test."
       },
       {
         "memory": "BM25 + bge-reranker-v2-m3",
@@ -2451,7 +2451,7 @@
         "score_type": "found@8",
         "source_url": "https://huggingface.co/datasets/dacorvo/funes-recall-eval",
         "source_label": "funes recall-eval runs",
-        "comment": "found@8 88/100, hit@1 50, hit@5 84, MRR 0.642, median reply 10.9k characters. Default settings: hybrid search (multilingual-e5-small + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author."
+        "comment": "found@8 88/100, hit@1 50, hit@5 84, MRR 0.642, median reply 10.9k characters. Default settings: hybrid search (multilingual-e5-small + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author, whose card notes that recall-eval's questions were written to test funes and that funes was tuned against them, so these are not a blind test."
       },
       {
         "memory": "BM25 + bge-reranker-v2-m3",
@@ -2477,7 +2477,7 @@
         "score_type": "found@8",
         "source_url": "https://huggingface.co/datasets/dacorvo/funes-recall-eval",
         "source_label": "funes recall-eval runs",
-        "comment": "found@8 33/36, hit@1 18, hit@5 32, MRR 0.660, median reply 16.0k characters. Default settings: hybrid search (multilingual-e5-small + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author."
+        "comment": "found@8 33/36, hit@1 18, hit@5 32, MRR 0.660, median reply 16.0k characters. Default settings: hybrid search (multilingual-e5-small + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author, whose card notes that recall-eval's questions were written to test funes and that funes was tuned against them, so these are not a blind test."
       },
       {
         "memory": "BM25 + bge-reranker-v2-m3",
@@ -2503,7 +2503,7 @@
         "score_type": "found@8",
         "source_url": "https://huggingface.co/datasets/dacorvo/funes-recall-eval",
         "source_label": "funes recall-eval runs",
-        "comment": "found@8 99/100, hit@1 49, hit@5 99, MRR 0.699, median reply 12.5k characters. Default settings: hybrid search (bge-small-en-v1.5 + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author."
+        "comment": "found@8 99/100, hit@1 49, hit@5 99, MRR 0.699, median reply 12.5k characters. Default settings: hybrid search (bge-small-en-v1.5 + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author, whose card notes that recall-eval's questions were written to test funes and that funes was tuned against them, so these are not a blind test."
       },
       {
         "memory": "BM25 + bge-reranker-v2-m3",
@@ -2529,7 +2529,7 @@
         "score_type": "found@8",
         "source_url": "https://huggingface.co/datasets/dacorvo/funes-recall-eval",
         "source_label": "funes recall-eval runs",
-        "comment": "found@8 98/100, hit@1 23, hit@5 94, MRR 0.535, median reply 7.8k characters. Default settings: hybrid search (multilingual-e5-small + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author."
+        "comment": "found@8 98/100, hit@1 23, hit@5 94, MRR 0.535, median reply 7.8k characters. Default settings: hybrid search (multilingual-e5-small + BM25) fills a pool of 30, reranked by gte-reranker-modernbert-base, 8 hits each framed by its exchange. Measured 2026-12-04, with the 10 reworded questions re-asked on 2026-12-10. Self-reported by the funes author, whose card notes that recall-eval's questions were written to test funes and that funes was tuned against them, so these are not a blind test."
       },
       {
         "memory": "BM25 + bge-reranker-v2-m3",

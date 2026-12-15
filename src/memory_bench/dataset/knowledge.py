@@ -388,15 +388,17 @@ class RecallEvalDataset(KnowledgeDataset):
     score_type = "found@8"
     metrics = (ranked_metric(score_type), SEARCH_TIME)
     group_axis = "Kind"
-    #: The hits scored, and the budget the search runs at: the API's default.
+    #: The hits scored, and the budget the search runs at: about the text funes 1.14.0 returns on
+    #: funes-memory (median 19.4k characters), so both are scored on replies of the same size.
     TOP = 8
-    MAX_TOKENS = 4096
+    MAX_TOKENS = 5300
     scoring_note = (
         "found@8, as the dataset's score.py computes it: the share of questions where one of the first 8 "
         "results shows a message that answers (any part of its text). hit@1, hit@5 and MRR are in the metrics, "
         "and reply_chars_p50 is the median length of the text a search returned. Each session goes in whole as one "
         "text document, every message as `<role>: <text>` (reasoning, text and tool calls, as baseline.py "
-        "indexes them; tool output included). The search runs at the API's default budget of 4,096 tokens. "
+        "indexes them; tool output included). The search runs at a budget of 5,300 tokens, about the median reply "
+        "funes 1.14.0 returns on funes-memory (19.4k characters), so that 8 results fit (the API's default 4,096 fits about 6). "
         "Search only: no LLM."
     )
     links = [
