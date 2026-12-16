@@ -761,9 +761,9 @@ def relever(*, queries: int | None) -> RankedSuite:
     rows = rows if queries is None else rows[:queries]
     items: list[TextItem] = []
     for shard in range(RELEVER_CORPUS_SHARDS):
-        table = pq.read_table(fetch(f"corpus/corpus-{shard:05d}-of-{RELEVER_CORPUS_SHARDS:05d}.parquet"), columns=["_id", "text"])
+        table = pq.read_table(fetch(f"corpus/corpus-{shard:05d}-of-{RELEVER_CORPUS_SHARDS:05d}.parquet"), columns=["corpus_id", "text"])
         # The text already starts with the article title, as the corpus ships it.
-        items += [TextItem(id=i, text=t, filename=f"{i}.txt") for i, t in zip(table.column("_id").to_pylist(), table.column("text").to_pylist())]
+        items += [TextItem(id=i, text=t, filename=f"{i}.txt") for i, t in zip(table.column("corpus_id").to_pylist(), table.column("text").to_pylist())]
     return RankedSuite(
         name="relever",
         items=tuple(items),
