@@ -60,6 +60,13 @@ Published runs (one run each, not averaged over repeats):
     uv run amb run --dataset recall-eval --split <split> --memory hindsight-knowledge --name hindsight-kb
   The reranker moves single questions between runs: at 4,096 tokens, the same bank and settings put the first gold
   message at hit 1 for 122 and for 109 of funes-memory's 240 questions, and found the same 184.
+
+``hindsight-kb`` / ``hindsight-kb-no-reranker`` (RELEVER)
+  Server: Hindsight Cloud dev, stock knowledge-bank settings. All 1,080,071 paragraphs in one bank, each
+  as one text document (the text starts with its article title); ingested 2026-12-16 in about 2.7 hours
+  (the dev embedder indexed about 110 paragraphs a second), none failed. Searched the same day at budget
+  high (the top 500), with the reranker on, and again with AMB_KNOWLEDGE_RERANK=off:
+    uv run amb run --dataset relever --split relever --memory hindsight-knowledge --name hindsight-kb
 """
 
 from __future__ import annotations
