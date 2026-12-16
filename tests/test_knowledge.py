@@ -11,6 +11,7 @@ from memory_bench.dataset import knowledge_data as data
 from memory_bench.dataset.knowledge import (
     LegalBenchRagDataset,
     RecallEvalDataset,
+    ReleverDataset,
     text_spans,
     AtmBenchRetrievalDataset,
     KnowledgeDataset,
@@ -158,6 +159,26 @@ def test_recall_eval_finds_a_question_when_a_hit_shows_its_gold_message():
     assert not found
     found, _, _ = ds.score_retrieval(q, [Document(id="s", content="assistant:")])
     assert not found
+
+
+def test_relever_scores_like_the_paper_and_asks_for_the_top_500():
+    assert [data.relever_bucket(r) for r in (1, 4, 5, 49, 50, 499, 500, 3176)] == [
+        "R 1-4", "R 1-4", "R 5-9", "R 10-49", "R 50-99", "R 100-499", "R 500+", "R 500+"]
+    ds = ReleverDataset()
+    relevant = {"p1": 1, "p2": 1, "p3": 1}
+    ds.__dict__["_suites"] = {"relever": data.RankedSuite(
+        name="relever", items=(), queries=(data.RankedQuery(id="0000", text="t", group="R 1-4", relevant=relevant),),
+    )}
+    q = ds.load_queries("relever")[0]
+    assert q.meta["retrieval_limit"] == 500 and q.meta["retrieval_filter"] == {"budget": "high"}
+    # x at 1, p2 at 2 (twice: a paragraph counts once, at its best rank), p1 at 12; p3 never returned.
+    hits = [Document(id=i, content="") for i in ["x", "p2", "p2", *[f"y{n}" for n in range(9)], "p1"]]
+    hit, _, score = ds.score_retrieval(q, hits)
+    m = q.meta["metrics"]
+    ideal = 1 + 1 / math.log2(3) + 1 / math.log2(4)  # the paper's IDCG: min(R, 10) relevant at the top
+    assert hit and score == pytest.approx((1 / math.log2(3)) / ideal) and m["ndcg@10"] == round(score, 4)
+    assert m["precision@10"] == 0.1 and m["mrr"] == 0.5 and m["success@10"] == 1.0
+    assert m["recall@10"] == round(1 / 3, 4) and m["recall@100"] == m["recall@500"] == round(2 / 3, 4)
 
 
 class _StubSearch(MemoryProvider):

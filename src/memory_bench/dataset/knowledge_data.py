@@ -723,3 +723,53 @@ def recall_eval(split: str, *, queries: int | None) -> RankedSuite:
         ),
         spans=spans,
     )
+
+
+# --- RELEVER: relation evidence retrieval over Wikipedia paragraphs --------------------------------
+
+#: deer2222/RELEVER at the revision AMB's runs were measured on (the paper's queries, corpus and qrels).
+RELEVER_REPO = "deer2222/RELEVER"
+RELEVER_REVISION = "293a56bb9bc76599b3779a399c745a6cd7161cbc"
+RELEVER_CORPUS_SHARDS = 8
+#: The paper's difficulty buckets, by a query's relevant count R (closed ranges; the last is open).
+RELEVER_R_BUCKETS = ((1, 4), (5, 9), (10, 49), (50, 99), (100, 499), (500, None))
+
+
+def relever_bucket(r: int) -> str:
+    """The paper's bucket label for a query with ``r`` relevant paragraphs, e.g. ``R 10-49``."""
+    low, high = next((lo, hi) for lo, hi in RELEVER_R_BUCKETS if r >= lo and (hi is None or r <= hi))
+    return f"R {low}+" if high is None else f"R {low}-{high}"
+
+
+def relever(*, queries: int | None) -> RankedSuite:
+    """RELEVER: 1,080,071 Wikipedia paragraphs and the 1,029 of its 1,100 queries with at least one
+    relevant paragraph (the paper drops the other 71). A paragraph is relevant when the judge
+    labelled it 1; the qrels already hold the extended pool for queries with over 500 relevant."""
+    import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download
+
+    def fetch(path: str) -> Path:
+        return Path(hf_hub_download(RELEVER_REPO, path, revision=RELEVER_REVISION, repo_type="dataset", cache_dir=CACHE / "relever"))
+
+    qrels = pq.read_table(fetch("qrels/test.parquet"), columns=["query_id", "corpus_id", "label"]).to_pydict()
+    relevant: dict[int, dict[str, int]] = {}
+    for qid, cid, label in zip(qrels["query_id"], qrels["corpus_id"], qrels["label"]):
+        if label == 1:
+            relevant.setdefault(qid, {})[cid] = 1
+    rows = pq.read_table(fetch("queries/test.parquet"), columns=["query_id", "text"]).to_pylist()
+    rows = [r for r in rows if r["query_id"] in relevant]
+    rows = rows if queries is None else rows[:queries]
+    items: list[TextItem] = []
+    for shard in range(RELEVER_CORPUS_SHARDS):
+        table = pq.read_table(fetch(f"corpus/corpus-{shard:05d}-of-{RELEVER_CORPUS_SHARDS:05d}.parquet"), columns=["_id", "text"])
+        # The text already starts with the article title, as the corpus ships it.
+        items += [TextItem(id=i, text=t, filename=f"{i}.txt") for i, t in zip(table.column("_id").to_pylist(), table.column("text").to_pylist())]
+    return RankedSuite(
+        name="relever",
+        items=tuple(items),
+        queries=tuple(
+            RankedQuery(id=f"{r['query_id']:04d}", text=r["text"], group=relever_bucket(len(relevant[r["query_id"]])),
+                        relevant=relevant[r["query_id"]])
+            for r in rows
+        ),
+    )

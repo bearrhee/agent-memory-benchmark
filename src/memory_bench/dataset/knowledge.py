@@ -14,6 +14,7 @@ bank (``hindsight-knowledge``):
 | ``atm-bench-retrieval``| photos + videos + emails       | recall@10 (the board's R@10)   |
 | ``legalbench-rag``     | mini: 776 questions, 714 contracts | character recall@5         |
 | ``recall-eval``        | 6 sets of past agent sessions  | found@8 (a hit shows a gold message) |
+| ``relever``            | 1.08M Wikipedia paragraphs     | nDCG@10 (paragraphs asserting the relation) |
 
 A split is one corpus (one bank). The corpus is always whole — a smaller pool makes every
 query easier — and ``--query-limit`` only cuts queries: per query language on ViDoRe (the
@@ -455,6 +456,56 @@ class RecallEvalDataset(KnowledgeDataset):
             console.print(f"[bold]reply chars p50[/bold] {p50:,.0f}")
 
 
+class ReleverDataset(KnowledgeDataset):
+    """RELEVER (arXiv 2612.19826): relation queries over Wikipedia paragraphs, where a paragraph is
+    relevant only if it asserts the relation, not when it merely mentions the entities. Scored as
+    the paper's evaluator scores a run: the top 500, unjudged paragraphs count as not relevant."""
+
+    name = "relever"
+    display_name = "RELEVER"
+    description = "RELEVER: 1,029 relation queries (\"Universities participate in the Fulbright Program.\") over 1,080,071 English Wikipedia paragraphs; a paragraph counts only if it asserts the relation."
+    splits = ["relever"]
+    group_axis = "Relevant paragraphs"
+    #: The paper's depth: every system returns its top 500, and recall@500 is read there.
+    TOP = 500
+    scoring_note = (
+        "nDCG@10 over the paper's qrels (GPT-5.2 judgments of every evaluated system's top 500, plus the "
+        "extended pool for queries with over 500 relevant), as the paper's evaluator computes it: binary gain, "
+        "unjudged paragraphs count as not relevant, the 71 queries with no relevant paragraph are left out. "
+        "P@10, MRR, S@10, R@100 and R@500 are in the metrics. The search returns its top 500 (budget high). "
+        "Paragraphs a new system finds that no evaluated system returned are unjudged, so its deep recall is a floor. "
+        "Search only: no LLM."
+    )
+    links = [
+        {"label": "Paper", "url": "https://arxiv.org/abs/2612.19826"},
+        {"label": "Code", "url": "https://github.com/airbagdeer/Relever"},
+        {"label": "Dataset", "url": "https://huggingface.co/datasets/deer2222/RELEVER"},
+    ]
+
+    def _load(self, split: str) -> data.RankedSuite:
+        return data.relever(queries=None)
+
+    def load_queries(self, split: str, category: str | None = None, limit: int | None = None) -> list[Query]:
+        queries = super().load_queries(split, category, limit)
+        for q in queries:
+            q.meta["retrieval_limit"] = self.TOP
+            q.meta["retrieval_filter"] = {"budget": "high"}
+        return queries
+
+    def score_retrieval(self, query: Query, retrieved: list[Document]) -> tuple[bool, str, float]:
+        hit, reason, score = super().score_retrieval(query, retrieved)
+        relevant = query.meta["relevant"]
+        ranked = ranked_documents(retrieved)[: self.TOP]
+        first = next((i + 1 for i, d in enumerate(ranked) if d in relevant), None)
+        query.meta["metrics"] |= {
+            "precision@10": round(sum(1 for d in ranked[:10] if d in relevant) / 10, 4),
+            "mrr": round(1 / first, 4) if first else 0.0,
+            "success@10": float(bool(first and first <= 10)),
+            "recall@500": round(recall_at_k(ranked, relevant, self.TOP), 4),
+        }
+        return hit, reason, score
+
+
 KNOWLEDGE_DATASETS: list[type[KnowledgeDataset]] = [
     VidoreMarkdownDataset,
     VidorePdfDataset,
@@ -464,4 +515,5 @@ KNOWLEDGE_DATASETS: list[type[KnowledgeDataset]] = [
     AtmBenchRetrievalDataset,
     LegalBenchRagDataset,
     RecallEvalDataset,
+    ReleverDataset,
 ]
