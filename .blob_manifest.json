@@ -683,5 +683,13 @@
   "outputs/recall-eval/hindsight-kb/retrieval/sharegpt-zh.json.gz": {
     "sha": "d94f364ebb1324552c422d5b5fe8a831cef1468f3cff846f52a57cf61462fe23",
     "url": "https://l4cy6iaq2c4g2ldt.public.blob.vercel-storage.com/outputs/recall-eval/hindsight-kb/retrieval/sharegpt-zh.json-T9mR1pBoczBjmvJdFOpfZ3uB1VP0Xd.gz"
+  },
+  "outputs/relever/hindsight-kb/retrieval/relever.json.gz": {
+    "sha": "02df9a502694270d4ee1f515aa52459eab0a1d3b04dd87a9ac493aeb36bd1ebb",
+    "url": "https://l4cy6iaq2c4g2ldt.public.blob.vercel-storage.com/outputs/relever/hindsight-kb/retrieval/relever.json-AOyyOEujKff0at8ZgXzXgoQjtDI5Mp.gz"
+  },
+  "outputs/relever/hindsight-kb-no-reranker/retrieval/relever.json.gz": {
+    "sha": "b7815f403d95eefdd76707a69c2b3efa97e39f334772265ec38e171202c52062",
+    "url": "https://l4cy6iaq2c4g2ldt.public.blob.vercel-storage.com/outputs/relever/hindsight-kb-no-reranker/retrieval/relever.json-C0G9yJdNs351bOXl6HqtC2r2s8FvWX.gz"
   }
 }

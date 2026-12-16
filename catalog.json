@@ -585,6 +585,36 @@
       ],
       "compare_by": [],
       "scoring_note": "found@8, as the dataset's score.py computes it: the share of questions where one of the first 8 results shows a message that answers (any part of its text). hit@1, hit@5 and MRR are in the metrics, and reply_chars_p50 is the median length of the text a search returned. Each session goes in whole as one text document, every message as `<role>: <text>` (reasoning, text and tool calls, as baseline.py indexes them; tool output included). The search runs at a budget of 5,300 tokens, about the median reply funes 1.14.0 returns on funes-memory (19.4k characters), so that 8 results fit (the API's default 4,096 fits about 6). Search only: no LLM."
+    },
+    "relever": {
+      "display_name": "RELEVER",
+      "description": "RELEVER: 1,029 relation queries (\"Universities participate in the Fulbright Program.\") over 1,080,071 English Wikipedia paragraphs; a paragraph counts only if it asserts the relation.",
+      "task": "Search only",
+      "splits": [
+        "relever"
+      ],
+      "score_type": "ndcg@10",
+      "mode": "retrieval",
+      "section": "knowledge",
+      "listed": true,
+      "metrics": [
+        {
+          "key": "accuracy",
+          "label": "NDCG@10",
+          "unit": "score",
+          "higher_is_better": true,
+          "per_task": false
+        },
+        {
+          "key": "avg_retrieve_time_ms",
+          "label": "Search time",
+          "unit": "ms",
+          "higher_is_better": false,
+          "per_task": false
+        }
+      ],
+      "compare_by": [],
+      "scoring_note": "nDCG@10 over the paper's qrels (GPT-5.2 judgments of every evaluated system's top 500, plus the extended pool for queries with over 500 relevant), as the paper's evaluator computes it: binary gain, unjudged paragraphs count as not relevant, the 71 queries with no relevant paragraph are left out. P@10, MRR, S@10, R@100 and R@500 are in the metrics. The search returns its top 500 (budget high). Paragraphs a new system finds that no evaluated system returned are unjudged, so its deep recall is a floor. Search only: no LLM."
     }
   },
   "providers": {
