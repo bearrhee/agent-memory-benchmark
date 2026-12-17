@@ -154,11 +154,12 @@ def _list_results(published_only: bool = False) -> list[dict]:
             mean_recall = _extract("mean_recall")
             active_passes = _extract("active_passes")
             active_total = _extract("active_total")
+            clb_accuracy = _extract("clb_accuracy")
         except Exception:
             memory_provider = run_name
             total_queries = correct = accuracy = ingestion_time_ms = ingested_docs = category = score_type = None
             answer_llm = None
-            mean_precision = mean_recall = active_passes = active_total = None
+            mean_precision = mean_recall = active_passes = active_total = clb_accuracy = None
         split_name = parts[3].removesuffix(".json.gz").removesuffix(".json")
         # Path exposed to the viewer always uses .json (server serves .gz transparently)
         json_path = str(f.relative_to(_root).with_name(split_name + ".json")) if is_gz else str(f.relative_to(_root))
@@ -183,6 +184,8 @@ def _list_results(published_only: bool = False) -> list[dict]:
             "mean_recall": float(mean_recall) if mean_recall and mean_recall != "null" else None,
             "active_passes": int(active_passes) if active_passes and active_passes != "null" else None,
             "active_total": int(active_total) if active_total and active_total != "null" else None,
+            # CL-Bench: share of questions answered right, next to the mean reward in `accuracy`.
+            "clb_accuracy": float(clb_accuracy) if clb_accuracy and clb_accuracy != "null" else None,
             # The model that ran the questions, "<agent>:<model>[:<effort>]" (e.g. "hermes:claude-haiku-5-5:medium").
             "answer_llm": answer_llm if answer_llm and answer_llm != "null" else None,
         })

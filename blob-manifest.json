@@ -656,10 +656,6 @@
     "sha": "a2ecfe3031e6c8b74e85ec8b7ebe4028c166a887caf689d1c84c6ad3b8e8cc89",
     "url": "https://l4cy6iaq2c4g2ldt.public.blob.vercel-storage.com/outputs/clbench/hindsight/clbench/database_exploration.json-9UCAKVISk3sGWkbVhCJeuwBRG8nyMJ.gz"
   },
-  "outputs/clbench/hindsight-source-text/clbench/database_exploration.json.gz": {
-    "sha": "aaab656f0f0e53ef7cafa76e2fa86ab8485aedbbdd6703168ee576b10c3ce265",
-    "url": "https://l4cy6iaq2c4g2ldt.public.blob.vercel-storage.com/outputs/clbench/hindsight-source-text/clbench/database_exploration.json-J6Zqq9AxndwJv4iOIpIMrNMx93qBCL.gz"
-  },
   "outputs/clbench/raw-log/clbench/database_exploration.json.gz": {
     "sha": "cb280ff02cd23c89ce9e093aaab8267da354fff6d52acd508346779276d6dba0",
     "url": "https://l4cy6iaq2c4g2ldt.public.blob.vercel-storage.com/outputs/clbench/raw-log/clbench/database_exploration.json-upmIjYuXERwHOrr5EHPz5K5jWou5s0.gz"

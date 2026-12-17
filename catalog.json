@@ -57,6 +57,13 @@
           "unit": "ratio",
           "higher_is_better": true,
           "per_task": false
+        },
+        {
+          "key": "clb_accuracy",
+          "label": "Accuracy",
+          "unit": "percent",
+          "higher_is_better": true,
+          "per_task": false
         }
       ],
       "compare_by": []

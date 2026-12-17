@@ -36,7 +36,9 @@ class CLBenchDataset(Dataset):
     description = "Continual Learning Bench: does memory make an agent better at a task over a run of instances?"
     splits = list(SCHEDULES)
     task_type = "clbench"
-    metrics = (Metric("accuracy", "Mean reward", unit="ratio"),)
+    # Mean reward is the paper's headline; it also docks a right answer for the queries it took,
+    # so accuracy (the share of questions answered right) is shown next to it.
+    metrics = (Metric("accuracy", "Mean reward", unit="ratio"), Metric("clb_accuracy", "Accuracy"))
     mode = "clbench"
     section = "deep-work"
     published = True
